@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aciana Airways | Support</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+    body {
+      background: linear-gradient(to bottom right, #f9f9f9, #eaf1f9);
+      color: #333;
+      min-height: 100vh;
+      padding: 0;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background-color: #004999;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .support-container {
+      background: #fff;
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      max-width: 600px;
+      width: 100%;
+      margin: 80px auto 20px auto;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.6s ease-in-out;
+    }
+
+    .support-container.show { opacity: 1; transform: translateY(0); }
+
+    .support-container h2 { color: #0066cc; margin-bottom: 10px; font-size: 28px; }
+    .support-container p { margin-bottom: 30px; color: #666; }
+
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    form button {
+      background-color: #0066cc;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    form button:hover { background-color: #004999; }
+
+    footer {
+      background: #004999;
+      color: #fff;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 20px;
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Aciana Airways</h1>
+    <nav>
+      <a href="book.php">Home</a>
+      <a href="deals.php">Deals</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
+
+  <div class="support-container" id="support-section">
+    <h2>Need Help?</h2>
+    <p>Our support team is here to assist you. Fill out the form and we’ll get back to you shortly.</p>
+    <form onsubmit="submitSupport(event)">
+      <input type="text" placeholder="Your Full Name" required />
+      <input type="email" placeholder="Email Address" required />
+      <select required>
+        <option value="">Select a Topic</option>
+        <option>Booking Help</option>
+        <option>Payments & Refunds</option>
+        <option>Flight Schedules</option>
+        <option>Account Issues</option>
+        <option>Other</option>
+      </select>
+      <textarea rows="5" placeholder="Describe your concern..." required></textarea>
+      <button type="submit">Send Request</button>
+    </form>
+  </div>
+
+ 
+  <script>
+    window.addEventListener('scroll', () => {
+      const supportSection = document.getElementById('support-section');
+      const sectionPosition = supportSection.getBoundingClientRect().top;
+      const screenPosition = window.innerHeight / 1.2;
+
+      if (sectionPosition < screenPosition) {
+        supportSection.classList.add('show');
+      }
+    });
+
+    function submitSupport(e) {
+      e.preventDefault();
+
+      const name = document.querySelector('input[placeholder="Your Full Name"]').value;
+      const email = document.querySelector('input[placeholder="Email Address"]').value;
+      const topic = document.querySelector('select').value;
+      const message = document.querySelector('textarea').value;
+
+      const mailtoLink = `mailto:johndominic.rile@citycollegeoftagaytay.edu.ph?subject=Support Request - ${topic}&body=Name: ${name}%0DEmail: ${email}%0DTopic: ${topic}%0DMessage: ${encodeURIComponent(message)}`;
+      window.location.href = mailtoLink;
+
+      alert('Support request submitted! Our team will respond to you via email.');
+    }
+  </script>
+</body>
+</html>
